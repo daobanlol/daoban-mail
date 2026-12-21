@@ -25,6 +25,10 @@ function subscribeThemePreference(onChange: () => void) {
 const serverThemePreference = (): ThemePreference => "system";
 
 export function AppearanceSettings() {
+	return null;
+}
+
+export function ThemeChoice() {
 	const { t } = useLanguage();
 	const preference = useSyncExternalStore(subscribeThemePreference, readThemePreference, serverThemePreference);
 

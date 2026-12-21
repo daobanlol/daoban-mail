@@ -26,75 +26,48 @@ export function AuthShell({
   }
 
   return (
-    <div className="min-h-dvh bg-[#f1f4fa] pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] text-neutral-900 sm:px-6 sm:py-6 lg:flex lg:items-center lg:px-10 lg:py-10">
-      <main className="mx-auto grid min-h-dvh w-full max-w-4xl grid-rows-[auto_1fr] overflow-hidden bg-white sm:min-h-0 sm:grid-rows-none sm:rounded-4xl lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
-        <section className="flex flex-col p-7 sm:p-10 lg:p-14">
-          <div className="flex items-center gap-2">
-            <span className="flex items-center justify-center overflow-hidden">
-              {iconFailed ? (
-                <Icon className="h-8 w-8 text-blue-600" />
-              ) : (
-                <img
-                  src={iconUrl}
-                  onError={() => {
-                    if (iconUrl !== "/icon-96.png") setIconUrl("/icon-96.png");
-                    else setIconFailed(true);
-                  }}
-                  alt=""
-                  className="h-8 w-8 object-contain"
-                />
-              )}
-            </span>
-            <span className="truncate text-md font-semibold text-neutral-800">
-              {branding.appName}
-            </span>
-          </div>
-
-          <div className="mt-10 sm:mt-6 lg:mt-8">
-            <h1 className="max-w-md text-3xl font-medium leading-tight tracking-tight text-neutral-950 sm:text-4xl">
-              {title}
-            </h1>
-            {description && (
-              <p className="mt-5 max-w-md text-base leading-7 text-neutral-600">
-                {description}
-              </p>
+    <div className="flex min-h-dvh flex-col items-center justify-center bg-canvas px-4 pt-[max(2.5rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] text-fg">
+      <main className="w-full max-w-[420px]">
+        <div className="flex flex-col items-center text-center">
+          <span className="flex h-12 w-12 items-center justify-center">
+            {iconFailed ? (
+              <Icon className="h-10 w-10 text-brand" />
+            ) : (
+              <img
+                src={iconUrl}
+                onError={() => {
+                  if (iconUrl !== "/icon-96.png") setIconUrl("/icon-96.png");
+                  else setIconFailed(true);
+                }}
+                alt=""
+                className="h-12 w-12 object-contain"
+              />
             )}
-          </div>
+          </span>
+          <p className="mt-5 text-xs font-semibold uppercase tracking-widest text-brand">{branding.appName}</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-fg">{title}</h1>
+          {description && <p className="mt-2 max-w-sm text-base leading-6 text-fg-muted">{description}</p>}
+        </div>
 
-          <div className="mt-auto hidden pt-8 lg:block">
-            <LanguageSelector variant="text" />
-          </div>
-        </section>
-
-        <section className="flex min-w-0 flex-col justify-start px-7 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-0 sm:justify-center sm:p-10 lg:p-14">
+        <section className="mt-8 rounded-3xl bg-surface p-6 ring-1 ring-line sm:p-7">
           {steps && (
-            <div className="mb-7 flex flex-wrap gap-2 text-xs font-semibold">
+            <div className="mb-6 flex flex-wrap justify-center gap-2 text-xs font-semibold">
               {steps.map((step, index) => (
                 <span key={step.label} className="flex items-center gap-2">
-                  <span
-                    className={
-                      step.active ? "text-blue-700" : "text-neutral-500"
-                    }
-                  >
+                  <span className={step.active ? "text-fg" : "text-fg-subtle"}>
                     {index + 1} {step.label}
                   </span>
-                  {index < steps.length - 1 && (
-                    <span className="text-neutral-300">/</span>
-                  )}
+                  {index < steps.length - 1 && <span className="text-fg-subtle">/</span>}
                 </span>
               ))}
             </div>
           )}
           <div className="w-full">{children}</div>
-          {footer && (
-            <div className="mt-8 text-sm font-medium text-blue-700">
-              {footer}
-            </div>
-          )}
-          <div className="mt-auto pt-8 lg:hidden">
-            <LanguageSelector variant="text" />
-          </div>
         </section>
+        {footer && <div className="mt-6 text-center text-sm font-medium text-fg-secondary">{footer}</div>}
+        <div className="mt-8 flex justify-center">
+          <LanguageSelector variant="text" />
+        </div>
       </main>
     </div>
   );

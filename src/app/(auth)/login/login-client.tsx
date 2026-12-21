@@ -278,6 +278,7 @@ export function LoginClient({ adding = false }: { adding?: boolean }) {
             name="email"
             type="email"
             autoComplete="username webauthn"
+            className="h-12 rounded-full px-5 text-base"
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? "login-error" : undefined}
             required
@@ -286,7 +287,7 @@ export function LoginClient({ adding = false }: { adding?: boolean }) {
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <Label htmlFor="password">{t("auth.password")}</Label>
-            <Link href="/forgot-password" className="text-xs font-medium text-blue-600 hover:underline">
+            <Link href="/forgot-password" className="text-xs font-medium text-fg-muted hover:text-fg">
               {t("auth.forgotPassword")}
             </Link>
           </div>
@@ -295,6 +296,7 @@ export function LoginClient({ adding = false }: { adding?: boolean }) {
             name="password"
             type="password"
             autoComplete="current-password"
+            className="h-12 rounded-full px-5 text-base"
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? "login-error" : undefined}
             required
@@ -308,7 +310,7 @@ export function LoginClient({ adding = false }: { adding?: boolean }) {
         <TurnstileField resetSignal={turnstileReset} />
         <Button
           type="submit"
-          className="h-11 w-full rounded-full px-6 active:scale-[0.98]"
+          className="h-12 w-full rounded-full px-6 text-base font-semibold active:scale-[0.98]"
           disabled={loading}
         >
           {loading ? t("auth.signingIn") : t("auth.signIn")}
@@ -317,7 +319,7 @@ export function LoginClient({ adding = false }: { adding?: boolean }) {
         <Button
           type="button"
           variant="outline"
-          className="h-11 w-full rounded-full"
+          className="h-12 w-full rounded-full text-base"
           disabled={loading}
           onClick={() => void onPasskey()}
         >

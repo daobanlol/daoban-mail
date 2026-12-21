@@ -7,11 +7,8 @@ export const THEME_CHANGED_EVENT = "mailflare:theme-changed";
 // sidebar width). Keep it in sync with resolveTheme/applyTheme below.
 export const themeBootstrapScript = `(() => {
 	try {
-		const saved = localStorage.getItem("mailflare-theme");
-		const preference = saved === "light" || saved === "dark" ? saved : "system";
-		const dark = preference === "dark" || (preference === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
-		document.documentElement.classList.toggle("dark", dark);
-		document.documentElement.classList.toggle("light", !dark);
+		document.documentElement.classList.add("dark");
+		document.documentElement.classList.remove("light");
 	} catch {}
 })();`;
 
@@ -20,19 +17,17 @@ export function isThemePreference(value: unknown): value is ThemePreference {
 }
 
 export function readThemePreference(): ThemePreference {
-	if (typeof window === "undefined") return "system";
+	if (typeof window === "undefined") return "dark";
 	try {
 		const saved = localStorage.getItem(THEME_STORAGE_KEY);
-		return isThemePreference(saved) ? saved : "system";
+		return isThemePreference(saved) ? saved : "dark";
 	} catch {
-		return "system";
+		return "dark";
 	}
 }
 
-export function resolveTheme(preference: ThemePreference): "light" | "dark" {
-	if (preference !== "system") return preference;
-	if (typeof window === "undefined") return "light";
-	return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+export function resolveTheme(_preference: ThemePreference): "light" | "dark" {
+	return "dark";
 }
 
 export function applyTheme(preference: ThemePreference): void {
@@ -44,8 +39,7 @@ export function applyTheme(preference: ThemePreference): void {
 
 export function saveThemePreference(preference: ThemePreference): void {
 	try {
-		if (preference === "system") localStorage.removeItem(THEME_STORAGE_KEY);
-		else localStorage.setItem(THEME_STORAGE_KEY, preference);
+		localStorage.setItem(THEME_STORAGE_KEY, preference);
 	} catch {
 		// Storage can be unavailable in private windows; the theme still applies for this page.
 	}

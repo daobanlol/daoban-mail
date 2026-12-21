@@ -8,7 +8,6 @@ import { FloatingComposer } from "@mailflare/plugin-sdk/host/components/compose/
 import { useAssistantPanel } from "@mailflare/plugin-sdk/host/components/agent/use-assistant-panel";
 import { AssistantOpenContext } from "@mailflare/plugin-sdk/host/components/agent/assistant-open-state";
 import { SettingsModal } from "@mailflare/plugin-sdk/host/components/settings/settings-modal";
-import { LicenseIndicator } from "@mailflare/plugin-sdk/host/components/license-indicator";
 import { MailSearchProvider } from "@mailflare/plugin-sdk/host/components/mail-search/mail-search-context";
 import { MailboxProvider } from "@mailflare/plugin-sdk/host/components/mailbox-provider";
 import { MailboxSelector } from "@mailflare/plugin-sdk/host/components/mailbox-selector";
@@ -39,7 +38,7 @@ function DriveFrame({ children }: { children: React.ReactNode }) {
 				<header className="flex h-16 w-full shrink-0 items-center gap-3 pr-4 text-sm">
 					<MobileMenuButton className="ml-2" />
 					<div id="drive-header-slot" className="flex min-w-0 flex-1 items-center" />
-					<LicenseIndicator />
+					
 					<div className="flex shrink-0 items-center gap-1">
 					  <Suspense fallback={null}><SettingsModal /></Suspense>
 					  {assistant.button}

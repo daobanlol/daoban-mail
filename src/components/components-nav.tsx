@@ -52,9 +52,9 @@ export function NavItem({ link, iconClassName, labelClassName, wrap, onEdit, edi
     onEdit && active && "group-hover/nav:bg-blue-100",
     dragOver && "bg-blue-50 text-blue-900 ring-1 ring-blue-200",
     link.primary &&
-    "mb-3 h-12 w-fit rounded-2xl bg-blue-100 px-5 text-blue-950 shadow-sm hover:bg-blue-200",
+    "mb-3 h-12 w-fit rounded-full bg-primary px-5 font-semibold text-on-fill shadow-sm hover:bg-primary-hover",
     link.count && "font-semibold",
-    link.primary && minimal && "h-11 w-11 rounded-2xl px-0",
+    link.primary && minimal && "h-11 w-11 rounded-full px-0",
     wrap && !minimal && "h-8 items-start py-2",
   );
   const dropProps = link.onMessageDrop

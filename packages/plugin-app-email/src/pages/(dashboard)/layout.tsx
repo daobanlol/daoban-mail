@@ -14,7 +14,6 @@ import { AgentPanel } from "@mailflare/plugin-sdk/host/components/agent/agent-pa
 import { AssistantButton } from "@mailflare/plugin-sdk/host/components/agent/use-assistant-panel";
 import { AssistantOpenContext } from "@mailflare/plugin-sdk/host/components/agent/assistant-open-state";
 import { DnsSkippedBanner } from "../../system/components/dns-skipped-banner";
-import { LicenseIndicator } from "@mailflare/plugin-sdk/host/components/license-indicator";
 import { DashboardNav } from "../../system/components/dashboard-nav";
 import { SidebarProvider } from "@mailflare/plugin-sdk/host/components/sidebar-state";
 import { SidebarAside, MobileMenuButton } from "@mailflare/plugin-sdk/host/components/sidebar-aside";
@@ -69,7 +68,7 @@ export default function DashboardLayout({
                     <SidebarResizeBoundary />
                   </SidebarAside>
                   <div className="flex min-h-0 min-w-0 flex-col">
-                    <header className="flex h-16 w-full shrink-0 items-center gap-3 pr-4 text-sm">
+                    <header className="flex h-16 w-full shrink-0 items-center gap-3 pr-4 text-sm max-md:gap-2 max-md:pr-2">
                       <MobileMenuButton className="ml-2" />
                       <MailSearchInput mobileEnd />
                       {/* <Link
@@ -79,10 +78,10 @@ export default function DashboardLayout({
                       >
                         <HelpCircle className="h-5 w-5" />
                       </Link> */}
-                      <LicenseIndicator />
+                      
                       <div className="flex shrink-0 items-center gap-1">
                         <Suspense fallback={null}><SettingsModal /></Suspense>
-                        {assistantEnabled && <AssistantButton open={assistantOpen} onToggle={() => { setAssistantOpen((current) => !current); setAssistantFullSize(false); }} />}
+                        {assistantEnabled && <span className="max-md:hidden"><AssistantButton open={assistantOpen} onToggle={() => { setAssistantOpen((current) => !current); setAssistantFullSize(false); }} /></span>}
                         <MailboxSelector />
                       </div>
                     </header>

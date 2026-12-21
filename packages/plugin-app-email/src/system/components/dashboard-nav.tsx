@@ -10,6 +10,10 @@ import {
   Archive,
   BellOff,
   CalendarClock,
+  CalendarDays,
+  HardDrive,
+  Settings,
+  UsersRound,
   Clock,
   FileText,
   Inbox,
@@ -400,6 +404,14 @@ export function DashboardNav({ className }: { className?: string }) {
         }]}
       />}
       {foldersSectionOpen && foldersOverflow && <NavToggle expanded={foldersOpen} onClick={toggleFolders} />}
+      {mobile && (
+        <div className="mt-3 border-t border-neutral-200 pt-3">
+          <NavItem link={{ href: "/calendar", label: t("account.calendar"), icon: CalendarDays }} />
+          <NavItem link={{ href: "/contacts", label: t("navigation.contacts"), icon: UsersRound }} />
+          <NavItem link={{ href: "/drive", label: t("account.drive"), icon: HardDrive }} />
+          <NavItem link={{ href: `${pathname}?settings=appearance`, label: t("account.settings"), icon: Settings }} />
+        </div>
+      )}
     </SidebarScaffold>
   );
 }

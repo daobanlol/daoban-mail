@@ -1,10 +1,11 @@
 "use client";
 
-import packageJson from "../../package.json";
 import { useSidebar } from "./sidebar-state";
 import { useShortcuts } from "./shortcuts";
 import { Keyboard } from "@/components/icons";
 import { useLanguage } from "./language-provider";
+
+const SOURCE_URL = process.env.NEXT_PUBLIC_SOURCE_URL || "https://github.com/hieunc229/mailflare";
 
 export function SidebarFooter() {
 	const { t } = useLanguage();
@@ -34,19 +35,13 @@ export function SidebarFooter() {
   );
 }
 
-/** The "Powered by Mailflare vX" credit, shared by the mail and Drive sidebars. */
+/** AGPL source offer for this modified build. */
 export function PoweredBy({ className = "px-1" }: { className?: string }) {
 	const { t } = useLanguage();
 	return (
       <p className={`${className} text-[11px] text-neutral-500`}>
-        {t("navigation.poweredBy")}{" "}
-        <a
-          href={`https://mailflare.co/?ref=${typeof window !== "undefined" ? location.hostname : ""}&v=${packageJson.version}`}
-          target="_blank"
-          className="hover:underline text-neutral-500"
-          rel="noreferrer"
-        >
-          Mailflare v{packageJson.version}
+        <a href={SOURCE_URL} target="_blank" className="hover:underline text-neutral-500" rel="noreferrer">
+          {t("navigation.sourceCode")}
         </a>
       </p>
 	);

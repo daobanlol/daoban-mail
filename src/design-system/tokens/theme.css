@@ -8,13 +8,15 @@
 	--ds-accent-surface: #eaf1fb;
 	--ds-primary: var(--color-blue-600);
 	--ds-primary-hover: var(--color-blue-700);
+	--ds-on-fill: #fff;
 }
 
 .dark {
-	--ds-canvas-hover: #35363a;
-	--ds-accent-surface: #383a3e;
-	--ds-primary: oklch(54.6% 0.245 262.881);
-	--ds-primary-hover: oklch(48.8% 0.243 264.376);
+	--ds-canvas-hover: #1f1f1f;
+	--ds-accent-surface: #262626;
+	--ds-primary: #e8e6e1;
+	--ds-primary-hover: #ffffff;
+	--ds-on-fill: #141414;
 }
 
 @theme inline {
@@ -44,7 +46,7 @@
 	--color-fg-secondary: var(--color-neutral-600);
 	--color-fg-muted: var(--color-neutral-500);
 	--color-fg-subtle: var(--color-neutral-400);
-	--color-on-fill: #fff;
+	--color-on-fill: var(--ds-on-fill);
 
 	/* Lines */
 	--color-line: var(--color-neutral-200);
@@ -59,6 +61,9 @@
 	--color-accent-tint: var(--color-blue-50);
 	--color-accent-selected: var(--color-blue-100);
 	--color-focus: var(--color-blue-600);
+
+	/* Daoban red, for tiny accents only */
+	--color-brand: #ff5c5f;
 
 	/* Status */
 	--color-danger: var(--color-red-600);

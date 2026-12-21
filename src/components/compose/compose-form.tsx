@@ -1073,7 +1073,7 @@ export function ComposeForm({
 									type="submit"
 									size="sm"
 									disabled={loading || loadingDraft || !fromAddr}
-									className="rounded-r-none px-4 max-md:h-10 max-md:px-5 max-md:text-[15px]"
+									className="rounded-r-none px-4 max-md:h-10 max-md:px-4 max-md:text-[15px]"
 								>
 									{loading ? t("compose.preparing") : scheduledAt ? t("compose.schedule") : agentRevision !== null ? t("compose.reviewSend") : t("compose.send")}
 								</Button>

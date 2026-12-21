@@ -5,7 +5,8 @@ import { confirmDestructive, alertDialog } from "@mailflare/plugin-sdk/host/comp
 import { useRouter } from "next/navigation";
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { MouseEvent } from "react";
-import { Archive, Calendar04, ChevronLeft, ChevronRight, ListFilter, Mail, MailOpen, Star, Trash2 } from "@mailflare/plugin-sdk/host/components/icons";
+import { Archive, Calendar04, Check, ChevronLeft, ChevronRight, ListFilter, Mail, MailOpen, Star, Trash2 } from "@mailflare/plugin-sdk/host/components/icons";
+import { ContactAvatar } from "@mailflare/plugin-sdk/host/components/contacts/contact-avatar";
 import { useLanguage } from "@mailflare/plugin-sdk/host/components/language-provider";
 import { Button } from "@mailflare/plugin-sdk/host/components/ui/button";
 import { Checkbox } from "@mailflare/plugin-sdk/host/components/ui/checkbox";
@@ -16,7 +17,7 @@ import { SELECTED_MAILBOX_STORAGE_KEY } from "@mailflare/plugin-sdk/host/compone
 import { fetchMessageList, getMessageQueryParams } from "@mailflare/plugin-sdk/host/hooks/utils";
 import { usePageLoading } from "@mailflare/plugin-sdk/host/components/page-loading";
 import { formatScheduledSendTime } from "@mailflare/plugin-sdk/host/components/messages/scheduled-send-utils";
-import { useHasHover, useIsMobile } from "@mailflare/plugin-sdk/host/components/sidebar-mobile-utils";
+import { useHasHover, useIsDesktop, useIsMobile } from "@mailflare/plugin-sdk/host/components/sidebar-mobile-utils";
 import { useMessageCounts } from "@mailflare/plugin-sdk/host/hooks/use-message-counts";
 import { useMessages } from "../../hooks/use-messages";
 import type { BulkMessageAction } from "@mailflare/plugin-sdk/host/app/api/messages/bulk/types";
@@ -214,8 +215,8 @@ function MessageListRowComponent({
 		const compactRow = (
 			<div
 				role={swipeable ? undefined : "listitem"}
-				className={`group relative grid grid-cols-[20px_minmax(0,1fr)] gap-3 border-l-2 px-4 py-3 bg-(--row-bg) transition-colors ${active || opening
-					? "border-l-blue-600 [--row-bg:var(--color-blue-50)]"
+				className={`group relative grid grid-cols-[40px_minmax(0,1fr)] gap-3 border-l-2 px-4 py-3 bg-(--row-bg) transition-colors ${active || opening
+					? "border-l-neutral-900 [--row-bg:var(--color-neutral-100)]"
 					: selected
 						? "border-l-transparent [--row-bg:var(--color-neutral-50)]"
 						: "border-l-transparent [--row-bg:var(--color-white)] hover:[--row-bg:var(--color-neutral-50)] focus-within:[--row-bg:var(--color-neutral-50)]"
@@ -226,12 +227,23 @@ function MessageListRowComponent({
 					setMessageDragData(event.dataTransfer, { messageIds: dragMessageIds ?? message.threadMessageIds ?? [message.id] });
 				}}
 			>
-				<Checkbox
-					checked={selected}
-					onChange={(event) => onSelectedChange(message.id, event.target.checked)}
-					className="mt-1 h-4 w-4 rounded border-neutral-300"
-					aria-label={t("list.selectFrom", { sender: party })}
-				/>
+				<label className="relative mt-0.5 flex h-10 w-10 cursor-pointer select-none items-center justify-center rounded-full">
+					<Checkbox
+						checked={selected}
+						onChange={(event) => onSelectedChange(message.id, event.target.checked)}
+						className="peer sr-only"
+						aria-label={t("list.selectFrom", { sender: party })}
+					/>
+					<ContactAvatar
+						mailboxId={message.mailboxId ?? null}
+						address={message.direction === "inbound" ? (message.senderAddress ?? "") : ""}
+						name={party}
+						className="h-10 w-10 text-base transition-transform duration-200 peer-checked:scale-90 peer-checked:opacity-0"
+					/>
+					<span className="absolute inset-0 flex scale-75 items-center justify-center rounded-full bg-neutral-900 text-white opacity-0 transition-all duration-200 peer-checked:scale-100 peer-checked:opacity-100 peer-focus-visible:ring-2 peer-focus-visible:ring-focus">
+						<Check className="h-5 w-5" />
+					</span>
+				</label>
 				<Link
 					href={href}
 					onClick={config.folder === "drafts" ? undefined : onMessageNavigate}
@@ -295,13 +307,13 @@ function MessageListRowComponent({
 				startAction={{
 					label: read ? t("list.markUnread") : t("list.markRead"),
 					icon: read ? Mail : MailOpen,
-					className: "bg-blue-600",
+					className: "bg-neutral-700",
 					onTrigger: () => void runRowAction(read ? "unread" : "read").catch(() => undefined),
 				}}
 				endAction={{
 					label: t("common.archive"),
 					icon: Archive,
-					className: "bg-emerald-600",
+					className: "bg-neutral-500",
 					onTrigger: () => void runRowAction("archive").catch(() => undefined),
 				}}
 			>
@@ -433,6 +445,8 @@ export function MessageFolderPage({
 	const { query } = useMailSearch();
 	const router = useRouter();
 	const isMobile = useIsMobile();
+	const isDesktop = useIsDesktop();
+	const twoLineRows = compact || isMobile || !isDesktop;
 	const hasHover = useHasHover();
 	const compactRowActions = compact && hasHover;
 	// Row actions can resolve after the reader has moved. Compare against the
@@ -775,7 +789,7 @@ export function MessageFolderPage({
 			active={message.id === selectedMessageId}
 			opening={message.id === visibleOpeningMessageId}
 			onOpening={markMessageOpening}
-			compact={compact || isMobile}
+			compact={twoLineRows}
 			currentAccountName={currentAccountName}
 			onSelectedChange={updateSelectedMessage}
 			onMessageAction={handleMessageAction}
@@ -914,7 +928,7 @@ export function MessageFolderPage({
 						/>
 					) : messages.map(renderRow)}
 				</div>
-				{isLoading && messages.length === 0 && <MessageListSkeleton compact={compact || isMobile} />}
+				{isLoading && messages.length === 0 && <MessageListSkeleton compact={twoLineRows} />}
 				{!isLoading && messages.length === 0 && promotionsOff && (
 					<p className="px-6 py-4 text-sm text-neutral-500">
 						{t("folder.empty.promotionsOff")}{" "}

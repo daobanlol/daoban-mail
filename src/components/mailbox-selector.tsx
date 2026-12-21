@@ -295,7 +295,7 @@ export function MailboxSelector({ initialUser }: MailboxSelectorProps = {}) {
 
 	return (
 		<div className="flex items-center gap-1">
-		<AppsMenu user={user} />
+		<span className="max-md:hidden"><AppsMenu user={user} /></span>
 		<div ref={ref} className="relative">
 			{hydrated ? (
 				<button

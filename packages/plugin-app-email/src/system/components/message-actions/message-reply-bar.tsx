@@ -17,9 +17,9 @@ export function MessageReplyBar(props: ReplyActionsInput) {
 	];
 
 	return (
-		<div className="flex shrink-0 flex-wrap items-center gap-2 bg-surface px-4 py-3 sm:pl-[var(--reader-indent,30px)]">
-			{actions.filter((action) => action.show).map(({ label, Icon, run }) => (
-				<Button key={label} type="button" variant="outline" size="default" disabled={pending} onClick={() => void run()}>
+		<div className="flex shrink-0 flex-wrap items-center gap-2 bg-surface px-4 py-3 max-md:flex-nowrap max-md:pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pl-[var(--reader-indent,30px)]">
+			{actions.filter((action) => action.show).map(({ label, Icon, run }, index) => (
+				<Button key={label} type="button" variant={index === 0 ? "default" : "outline"} size="default" disabled={pending} onClick={() => void run()} className="max-md:min-w-0 max-md:flex-1 max-md:px-3">
 					<Icon size={18} />
 					{label}
 				</Button>

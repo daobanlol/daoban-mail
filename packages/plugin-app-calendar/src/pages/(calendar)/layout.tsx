@@ -12,7 +12,6 @@ import { AssistantOpenContext } from "@mailflare/plugin-sdk/host/components/agen
 import { AuthGuard } from "@mailflare/plugin-sdk/host/components/auth/auth-guard";
 import { ComposeProvider } from "@mailflare/plugin-sdk/host/components/compose/compose-context";
 import { FloatingComposer } from "@mailflare/plugin-sdk/host/components/compose/floating-composer";
-import { LicenseIndicator } from "@mailflare/plugin-sdk/host/components/license-indicator";
 import { MailSearchProvider } from "@mailflare/plugin-sdk/host/components/mail-search/mail-search-context";
 import { MailboxProvider } from "@mailflare/plugin-sdk/host/components/mailbox-provider";
 import { MailboxSelector } from "@mailflare/plugin-sdk/host/components/mailbox-selector";
@@ -59,7 +58,7 @@ export default function CalendarLayout({ children }: { children: React.ReactNode
                     <div className="flex min-w-0 flex-1 items-center gap-3 md:overflow-x-auto max-md:contents">
                       <div id="calendar-header-slot" className="flex min-w-0 flex-1 items-center md:min-w-max max-md:order-last max-md:basis-full max-md:pl-3 max-md:empty:hidden" />
                     </div>
-                    <LicenseIndicator />
+                    
                     <div className="flex shrink-0 items-center gap-1">
                       <Suspense fallback={null}><SettingsModal /></Suspense>
                       {assistantEnabled && <AssistantButton open={assistantOpen} onToggle={() => { setAssistantOpen((current) => !current); setAssistantFullSize(false); }} />}

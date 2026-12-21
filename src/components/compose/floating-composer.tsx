@@ -128,12 +128,12 @@ export function FloatingComposer({ showButton = false }: { showButton?: boolean 
 	const { mobileOpen } = useSidebar();
 	return (
 		<>
-			{showButton && !open && !mobileOpen && (
+			{showButton && !open && !mobileOpen && !/\/msg_[^/]+\/?$/.test(pathname) && (
 				<button
 					type="button"
 					onClick={() => openComposer()}
 					aria-label={t("navigation.compose")}
-					className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 flex h-12 items-center gap-3 rounded-2xl bg-blue-100 px-5 text-base font-medium text-blue-950 shadow-sm transition-colors hover:bg-blue-200 active:bg-blue-200 md:hidden"
+					className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 flex h-13 items-center gap-2.5 rounded-full bg-primary px-6 text-base font-semibold text-on-fill shadow-lg shadow-black/30 transition-transform hover:bg-primary-hover active:scale-95 md:hidden"
 				>
 					<MailPlus size={19} />
 					{t("navigation.compose")}

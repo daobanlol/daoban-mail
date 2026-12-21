@@ -18,19 +18,20 @@ export function HeaderSearch({ value, onChange, label, placeholder, onSubmit, tr
 	}, [expanded]);
 
 	return (
-		<div className={clsx("flex min-w-0 flex-1 items-center", mobileEnd && !expanded && "max-md:justify-end")}>
+		<div className="flex min-w-0 flex-1 items-center">
 			<button
 				type="button"
 				onClick={() => setExpanded(true)}
 				aria-label={label}
-				className={clsx("flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-neutral-200 md:hidden", value ? "bg-blue-100 text-blue-700" : "text-neutral-600", expanded && "hidden")}
+				className={clsx("flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-full bg-[#eaf1fb] px-4 text-left text-[15px] transition-colors active:bg-[#e6ecf6] md:hidden", value ? "text-neutral-900" : "text-neutral-500", expanded && "hidden")}
 			>
-				<Search className="h-5 w-5" />
+				<Search className="h-5 w-5 shrink-0" />
+				<span className="truncate">{value || label}</span>
 			</button>
 			<form
 				role="search"
 				onSubmit={(event) => { event.preventDefault(); onSubmit?.(); }}
-				className={clsx("h-12 min-w-0 flex-1 items-center gap-2.5 rounded-full bg-[#eaf1fb] px-4 text-neutral-600 focus-within:ring-2 focus-within:ring-blue-500/30 transition-all md:flex", expanded ? "flex max-md:fixed max-md:inset-x-2 max-md:top-2 max-md:z-[60] max-md:shadow-md" : "max-md:hidden")}
+				className={clsx("h-12 min-w-0 flex-1 items-center gap-2.5 rounded-full bg-[#eaf1fb] px-4 text-neutral-600 focus-within:ring-2 focus-within:ring-blue-500/30 transition-all md:flex", expanded ? "flex max-md:fixed max-md:inset-x-2 max-md:top-[calc(env(safe-area-inset-top)+0.5rem)] max-md:z-[60] max-md:shadow-md" : "max-md:hidden")}
 			>
 				<Search className="h-5 w-5 shrink-0" />
 				<Input
@@ -41,7 +42,7 @@ export function HeaderSearch({ value, onChange, label, placeholder, onSubmit, tr
 					onChange={(event) => onChange(event.target.value)}
 					aria-label={label}
 					placeholder={placeholder ?? label}
-					className="h-full min-w-0 flex-1 bg-transparent text-[15px] text-neutral-800 outline-none! shadow-none! border-none! placeholder:text-neutral-500"
+					className="h-full min-w-0 flex-1 bg-transparent text-[15px] max-md:text-base text-neutral-800 outline-none! shadow-none! border-none! placeholder:text-neutral-500"
 				/>
 				{trailing}
 			</form>

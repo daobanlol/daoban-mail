@@ -29,7 +29,7 @@ export function systemSenderCandidates(env: Readonly<Record<string, string | und
 		const own = parseSystemFrom(env[variable]);
 		const parsed = own ?? parseSystemFrom(env[SHARED_SYSTEM_FROM]);
 		if (!parsed) continue;
-		candidates.push({ provider, variable: own ? variable : SHARED_SYSTEM_FROM, address: parsed.address, name: parsed.name ?? "Mailflare", hostname: parsed.hostname });
+		candidates.push({ provider, variable: own ? variable : SHARED_SYSTEM_FROM, address: parsed.address, name: parsed.name ?? "Daoban Mail", hostname: parsed.hostname });
 	}
 	return candidates;
 }
