@@ -71,6 +71,7 @@ export const Folder = Icon;
 export const ListFilter = Icon;
 export const Mail = Icon;
 export const MailOpen = Icon;
+export const Check = Icon;
 export const MailCheck = Icon;
 export const MoreVertical = Icon;
 export const Send = Icon;

@@ -5,7 +5,7 @@ import { useShortcuts } from "./shortcuts";
 import { Keyboard } from "@/components/icons";
 import { useLanguage } from "./language-provider";
 
-const SOURCE_URL = process.env.NEXT_PUBLIC_SOURCE_URL || "https://github.com/hieunc229/mailflare";
+const SOURCE_URL = process.env.NEXT_PUBLIC_SOURCE_URL || "https://github.com/daobanlol/daoban-mail";
 
 export function SidebarFooter() {
 	const { t } = useLanguage();
